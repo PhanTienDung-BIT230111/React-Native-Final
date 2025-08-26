@@ -1,16 +1,14 @@
-import { Project } from "@/app/projects";
+import type { Project } from "@/app/(tabs)/projects";
 import { db } from "@/firebase/config";
 import { FontAwesome } from "@expo/vector-icons";
 import { collection, getDocs } from "firebase/firestore";
 import React, { useEffect, useState } from "react";
-import { Image, StyleSheet, Text, View } from "react-native";
+import { Image, StyleSheet, Text, View, TouchableOpacity } from "react-native";
 
 type Props = {
   item: Project;
   onPress?: () => void;
 };
-
-import { TouchableOpacity } from "react-native";
 
 export default function ProjectCard({ item, onPress }: Props) {
   useEffect(() => {
@@ -20,7 +18,7 @@ export default function ProjectCard({ item, onPress }: Props) {
       setEmployees(docs);
     };
     fetchEmployees();
-  });
+  }, []);
   const [employees, setEmployees] = useState<any[]>([]);
   const getMembersInfo = (emails: string[]) => {
     return employees.filter((emp) => emails.includes(emp.email));
